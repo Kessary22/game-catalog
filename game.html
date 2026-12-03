@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игра — GameVault</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Game<span>Vault</span></a>
+      <nav class="nav"><a href="index.html#catalog">← Каталог</a></nav>
+      <div class="auth-box" id="authBox">
+        <button class="btn btn-ghost" id="loginBtn">Войти</button>
+        <button class="btn" id="registerBtn">Регистрация</button>
+      </div>
+      <div class="auth-box" id="userBox" hidden>
+        <span class="status" id="userName"></span>
+        <button class="btn" id="logoutBtn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container game-page">
+    <a class="back" href="index.html#catalog">← Назад в каталог</a>
+    <p class="status" id="status">Загрузка…</p>
+    <article id="game" hidden></article>
+  </main>
+
+  <!-- Окно входа и регистрации -->
+  <dialog id="authDialog" class="modal">
+    <form method="dialog" class="modal-close-form"><button class="close" aria-label="Закрыть">×</button></form>
+    <h3 id="authTitle">Вход</h3>
+    <form id="authForm" novalidate>
+      <label>E-mail<input type="email" id="authEmail" autocomplete="email" required></label>
+      <label id="nameLabel" hidden>Имя<input type="text" id="authName" maxlength="30"></label>
+      <label>Пароль<input type="password" id="authPassword" minlength="6" required></label>
+      <p class="form-error" id="authError" role="alert"></p>
+      <button class="btn btn-big" type="submit" id="authSubmit">Войти</button>
+    </form>
+    <p class="switch">
+      <span id="authSwitchText">Нет аккаунта?</span>
+      <button class="link" type="button" id="authSwitchBtn">Зарегистрироваться</button>
+    </p>
+  </dialog>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>

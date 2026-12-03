@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GameVault — каталог видеоигр с рейтингами, поиском и фильтрами">
+  <title>GameVault — каталог игр</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">Game<span>Vault</span></a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <a href="#top">Главная</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#contacts">Контакты</a>
+        <a href="admin.html" id="adminLink" hidden>Админ-панель</a>
+      </nav>
+      <div class="auth-box" id="authBox">
+        <button class="btn btn-ghost" id="loginBtn">Войти</button>
+        <button class="btn" id="registerBtn">Регистрация</button>
+      </div>
+      <div class="auth-box" id="userBox" hidden>
+        <button class="btn btn-ghost" id="profileBtn">Личный кабинет</button>
+        <button class="btn" id="logoutBtn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <h1>Каталог игр с рейтингами</h1>
+        <p>Находите игры по названию и жанру, читайте описания и ставьте свои оценки.</p>
+        <a class="btn btn-big" href="#catalog">Перейти в каталог</a>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <h2>Каталог</h2>
+        <div class="toolbar">
+          <input type="search" id="searchInput" placeholder="Поиск по названию…" aria-label="Поиск по названию">
+          <select id="genreFilter" aria-label="Фильтр по жанру">
+            <option value="">Все жанры</option>
+          </select>
+          <select id="sortSelect" aria-label="Сортировка">
+            <option value="rating">Сначала с высоким рейтингом</option>
+            <option value="title">По алфавиту</option>
+            <option value="year">Сначала новые</option>
+          </select>
+        </div>
+        <p class="status" id="status">Загрузка каталога…</p>
+        <div class="grid" id="gamesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container about">
+        <div>
+          <h2>О проекте</h2>
+          <p>GameVault — учебное веб-приложение, созданное в рамках курсовой работы по МДК 09.01. Данные хранятся в облачной базе Cloud Firestore, вход выполняется через Firebase Authentication.</p>
+        </div>
+        <ul class="features">
+          <li>Регистрация и вход по e-mail</li>
+          <li>Поиск, фильтр по жанру и сортировка</li>
+          <li>Оценки игр от 1 до 5</li>
+          <li>Личный кабинет с историей оценок</li>
+          <li>Админ-панель для управления каталогом</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container footer-inner">
+      <div>
+        <strong>Контакты</strong>
+        <p>E-mail: <a href="leharan266@gmail.com">leharan266@gmail.com</a></p>
+        <p>Москва, учебный проект</p>
+      </div>
+      <p class="copy">© 2026 GameVault</p>
+    </div>
+  </footer>
+
+  <!-- Окно входа и регистрации -->
+  <dialog id="authDialog" class="modal">
+    <form method="dialog" class="modal-close-form"><button class="close" aria-label="Закрыть">×</button></form>
+    <h3 id="authTitle">Вход</h3>
+    <form id="authForm" novalidate>
+      <label>E-mail<input type="email" id="authEmail" autocomplete="email" required></label>
+      <label id="nameLabel" hidden>Имя<input type="text" id="authName" autocomplete="nickname" maxlength="30"></label>
+      <label>Пароль<input type="password" id="authPassword" autocomplete="current-password" minlength="6" required></label>
+      <p class="form-error" id="authError" role="alert"></p>
+      <button class="btn btn-big" type="submit" id="authSubmit">Войти</button>
+    </form>
+    <p class="switch">
+      <span id="authSwitchText">Нет аккаунта?</span>
+      <button class="link" type="button" id="authSwitchBtn">Зарегистрироваться</button>
+    </p>
+  </dialog>
+
+  <!-- Окно «Подробнее» -->
+  <dialog id="gameDialog" class="modal modal-wide">
+    <form method="dialog" class="modal-close-form"><button class="close" aria-label="Закрыть">×</button></form>
+    <div id="gameDetails"></div>
+  </dialog>
+
+  <!-- Личный кабинет -->
+  <dialog id="profileDialog" class="modal">
+    <form method="dialog" class="modal-close-form"><button class="close" aria-label="Закрыть">×</button></form>
+    <h3>Личный кабинет</h3>
+    <div id="profileContent"></div>
+  </dialog>
+
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>

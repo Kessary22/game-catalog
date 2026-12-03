@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ-панель — GameVault</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Game<span>Vault</span></a>
+      <nav class="nav"><a href="index.html">← На сайт</a></nav>
+      <div class="auth-box" id="userBox" hidden>
+        <span id="adminEmail" class="status"></span>
+        <button class="btn" id="logoutBtn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-wrap">
+    <h1>Админ-панель</h1>
+
+    <!-- Показывается гостям и обычным пользователям -->
+    <div id="denied" class="notice error" hidden>
+      <p id="deniedText">Доступ только для администратора.</p>
+      <form id="adminLogin">
+        <label>E-mail<input type="email" id="aEmail" required></label>
+        <label>Пароль<input type="password" id="aPassword" required></label>
+        <p class="form-error" id="aError"></p>
+        <button class="btn" type="submit">Войти</button>
+      </form>
+    </div>
+
+    <!-- Показывается только администратору -->
+    <div id="panel" hidden>
+      <h2 id="formTitle">Добавить игру</h2>
+      <form class="admin-form" id="gameForm">
+        <input type="hidden" id="gameId">
+        <label>Название*<input id="fTitle" required maxlength="80"></label>
+        <label>Жанр*<select id="fGenre" required></select></label>
+        <label>Год выпуска<input id="fYear" type="number" min="1970" max="2100"></label>
+        <label>Разработчик<input id="fDev" maxlength="80"></label>
+        <label class="wide">Описание<textarea id="fDesc" rows="3" maxlength="600"></textarea></label>
+        <label class="wide">Полное описание (для страницы игры; абзацы разделяйте пустой строкой)<textarea id="fFull" rows="6" maxlength="5000"></textarea></label>
+        <label class="wide">Ссылка на игру в Steam (необязательно)<input id="fSteam" type="text" placeholder="https://store.steampowered.com/app/504230/"></label>
+        <label>Обложка: ссылка https://… или путь img/имя.jpg<input id="fImageUrl" type="text" placeholder="img/witcher3.jpg"></label>
+        <label>или загрузить файл (Firebase Storage)<input id="fFile" type="file" accept="image/*"></label>
+        <p class="form-error wide" id="formMsg"></p>
+        <div class="actions wide">
+          <button class="btn" type="submit" id="saveBtn">Сохранить</button>
+          <button class="btn btn-ghost" type="button" id="cancelBtn" hidden>Отмена</button>
+          <button class="btn btn-ghost" type="button" id="seedBtn">Добавить примеры игр</button>
+        </div>
+      </form>
+
+      <h2>Игры в каталоге</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Название</th><th>Жанр</th><th>Год</th><th>Действия</th></tr></thead>
+          <tbody id="gamesTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
